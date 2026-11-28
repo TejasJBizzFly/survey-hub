@@ -21,7 +21,7 @@ export default function SubmissionSuccessPage() {
         <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-emerald-500 to-brand-600" />
 
         {/* Success Icon */}
-        <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/70 transition-transform duration-300 hover:scale-105">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/70 transition-transform duration-300 hover:scale-105">
           <CheckCircle2 size={36} />
         </div>
 

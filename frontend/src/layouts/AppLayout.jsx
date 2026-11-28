@@ -62,7 +62,6 @@
 
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
-  BarChart3,
   ClipboardList,
   ClipboardCheck,
   LayoutDashboard,
@@ -94,7 +93,6 @@ export default function AppLayout() {
       ]
     : [
         { to: '/surveys', label: 'Available Surveys', icon: ClipboardList },
-        { to: '/surveys', label: 'Responses', icon: BarChart3 },
       ];
 
   // UI-only helper for avatar initials
@@ -214,7 +212,7 @@ export default function AppLayout() {
         <button
           type="button"
           aria-label="Close menu"
-          className="fixed inset-0 z-20 bg-slate-900/30 backdrop-blur-xs transition-opacity lg:hidden"
+          className="fixed inset-0 z-20 bg-slate-900/30 backdrop-blur-sm transition-opacity lg:hidden"
           onClick={() => setOpen(false)}
         />
       )}

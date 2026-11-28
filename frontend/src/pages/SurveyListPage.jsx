@@ -20,7 +20,7 @@
 //   useEffect(() => { load(); }, []);
 
 //   async function action(id, method, path) {
-//     if (path === 'delete' && !window.confirm('Delete this draft survey?')) return;
+//     if (path === 'delete') return;
 //     try { await api[method](`/surveys/${id}${path === 'delete' ? '' : `/${path}`}`); await load(); }
 //     catch (err) { setError(err.response?.data?.message || 'Action failed'); }
 //   }
@@ -71,6 +71,7 @@ export default function SurveyListPage() {
   const [surveys, setSurveys] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   // UI-only filter states
   const [statusFilter, setStatusFilter] = useState('all');
@@ -93,7 +94,6 @@ export default function SurveyListPage() {
   }, []);
 
   async function action(id, method, path) {
-    if (path === 'delete' && !window.confirm('Delete this draft survey?')) return;
     try {
       await api[method](`/surveys/${id}${path === 'delete' ? '' : `/${path}`}`);
       await load();
@@ -186,7 +186,7 @@ export default function SurveyListPage() {
                   onClick={() => setStatusFilter(tab.key)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
                     isActive
-                      ? 'bg-white text-slate-900 shadow-xs'
+                      ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
@@ -264,7 +264,7 @@ export default function SurveyListPage() {
           {filteredSurveys.map((survey) => (
             <div
               key={survey._id}
-              className="card group flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300/90 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+              className="card group flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300/90 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
             >
               {/* Survey Info */}
               <div className="min-w-0 flex-1">
@@ -316,7 +316,7 @@ export default function SurveyListPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => action(survey._id, 'delete', 'delete')}
+                      onClick={() => setPendingDelete(survey)}
                       className="inline-flex items-center justify-center rounded-lg border border-transparent p-2 text-slate-400 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                       title="Delete"
                       aria-label="Delete survey"
@@ -347,6 +347,54 @@ export default function SurveyListPage() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {pendingDelete && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-survey-title"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                <Trash2 size={20} />
+              </div>
+              <div>
+                <h2
+                  id="delete-survey-title"
+                  className="text-lg font-semibold text-slate-900"
+                >
+                  Delete draft survey?
+                </h2>
+                <p className="mt-1.5 text-sm leading-6 text-slate-500">
+                  “{pendingDelete.title}” will be permanently deleted.
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setPendingDelete(null)}
+                className="btn-secondary"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await action(pendingDelete._id, 'delete', 'delete');
+                  setPendingDelete(null);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700 active:scale-[0.98]"
+              >
+                <Trash2 size={16} />
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

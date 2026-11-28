@@ -121,7 +121,7 @@ export default function AvailableSurveysPage() {
         </div>
 
         {surveys.length > 0 && (
-          <div className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 shadow-xs sm:self-auto">
+          <div className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 shadow-sm sm:self-auto">
             <CheckCircle2 size={15} className="text-emerald-500" />
             <span className="tabular-nums">
               <strong className="font-semibold text-slate-900">
@@ -147,7 +147,7 @@ export default function AvailableSurveysPage() {
                   onClick={() => setFilter(tab.key)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
                     isActive
-                      ? 'bg-white text-slate-900 shadow-xs'
+                      ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >

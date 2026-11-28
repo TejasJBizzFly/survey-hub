@@ -163,7 +163,7 @@ export default function TakeSurveyPage() {
           <span>All surveys</span>
         </button>
 
-        <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-xs">
+        <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
           <CheckCircle2
             size={14}
             className={
@@ -227,7 +227,7 @@ export default function TakeSurveyPage() {
           return (
             <div
               key={question._id}
-              className={`card rounded-2xl border bg-white p-6 shadow-xs transition-all duration-200 ${
+              className={`card rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 ${
                 isAnswered
                   ? 'border-brand-600/25'
                   : 'border-slate-200/80 hover:border-slate-300/90'

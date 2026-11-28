@@ -29,7 +29,7 @@
 
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   BarChart3,
   ClipboardList,
@@ -38,12 +38,14 @@ import {
   ArrowDownWideNarrow,
   ListOrdered,
   Inbox,
+  ArrowLeft,
 } from 'lucide-react';
 import api from '../services/api';
 import Loading from '../components/Loading';
 
 export default function ResultsPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -79,6 +81,18 @@ export default function ResultsPage() {
 
   return (
     <div className="space-y-6">
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        className="group inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-200/60 hover:text-slate-900"
+      >
+        <ArrowLeft
+          size={16}
+          className="transition-transform duration-150 group-hover:-translate-x-0.5"
+        />
+        <span>Back</span>
+      </button>
+
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -98,7 +112,7 @@ export default function ResultsPage() {
             onClick={() => setSortByVotes((prev) => !prev)}
             className={`inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all duration-150 sm:self-auto ${
               sortByVotes
-                ? 'border-brand-600/30 bg-brand-50 text-brand-600 shadow-xs'
+                ? 'border-brand-600/30 bg-brand-50 text-brand-600 shadow-sm'
                 : 'border-slate-200/80 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
             }`}
           >
@@ -174,7 +188,7 @@ export default function ResultsPage() {
             return (
               <div
                 key={question.questionId}
-                className="card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-shadow duration-200 hover:shadow-md"
+                className="card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
               >
                 {/* Question Header */}
                 <div className="flex items-start gap-3">

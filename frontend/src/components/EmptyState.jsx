@@ -12,7 +12,7 @@ import { Inbox } from 'lucide-react';
 
 export default function EmptyState({ title, description, action }) {
   return (
-    <div className="card group relative overflow-hidden rounded-2xl border border-dashed border-slate-300/80 bg-white/90 px-6 py-16 text-center shadow-xs transition-all duration-200 hover:border-slate-300 hover:bg-white">
+    <div className="card group relative overflow-hidden rounded-2xl border border-dashed border-slate-300/80 bg-white/90 px-6 py-16 text-center shadow-sm transition-all duration-200 hover:border-slate-300 hover:bg-white">
       {/* Subtle decorative background glow */}
       <div className="pointer-events-none absolute top-0 left-1/2 h-32 w-64 -translate-x-1/2 rounded-full bg-brand-600/5 blur-2xl" />
 

@@ -169,7 +169,7 @@ export default function SurveyEditorPage() {
         </div>
 
         {/* Question Count Pill */}
-        <div className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 shadow-xs sm:self-end">
+        <div className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 shadow-sm sm:self-end">
           <HelpCircle size={15} className="text-brand-600" />
           <span className="tabular-nums">
             <strong className="font-semibold text-slate-900">
@@ -238,7 +238,7 @@ export default function SurveyEditorPage() {
         {questions.map((question, index) => (
           <div
             key={index}
-            className="card group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md"
+            className="card group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-200 hover:border-slate-300/90 hover:shadow-md"
           >
             {/* Question Header */}
             <div className="mb-4 flex items-center justify-between gap-3">
@@ -372,7 +372,7 @@ export default function SurveyEditorPage() {
                     className="peer sr-only"
                   />
                   <span className="h-5 w-9 rounded-full bg-slate-200 transition-colors duration-200 peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600/30" />
-                  <span className="absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-200 peer-checked:translate-x-4" />
+                  <span className="absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 peer-checked:translate-x-4" />
                 </span>
                 <span>Required question</span>
               </label>
