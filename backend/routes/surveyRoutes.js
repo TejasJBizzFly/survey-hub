@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate, requireRole } from '../middleware/auth.js';
 import {
-  createSurvey, listSurveys, availableSurveys, getSurvey, updateSurvey,
+  createSurvey, listSurveys, responseActivity, availableSurveys, getSurvey, updateSurvey,
   deleteSurvey, publishSurvey, closeSurvey
 } from '../controllers/surveyController.js';
 import { surveyResults } from '../controllers/responseController.js';
@@ -10,6 +10,7 @@ const router = Router();
 router.use(authenticate);
 router.post('/', requireRole('admin'), createSurvey);
 router.get('/', requireRole('admin'), listSurveys);
+router.get('/activity', requireRole('admin'), responseActivity);
 router.get('/available', requireRole('respondent'), availableSurveys);
 router.get('/:surveyId/results', requireRole('admin'), surveyResults);
 router.get('/:id', getSurvey);

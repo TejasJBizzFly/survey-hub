@@ -8,3 +8,4 @@ const userSchema = new mongoose.Schema({
 }, { timestamps: { createdAt: true, updatedAt: false } });
 
 export default mongoose.model('User', userSchema);
+ 

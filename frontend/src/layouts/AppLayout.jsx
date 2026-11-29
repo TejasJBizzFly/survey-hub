@@ -59,8 +59,7 @@
 //   );
 // }
 
-
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ClipboardList,
   ClipboardCheck,
@@ -74,9 +73,17 @@ import {
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
+function isNavigationItemActive(to, pathname, defaultActive) {
+  if (to !== '/admin/surveys') return defaultActive;
+  return pathname === to || (
+    pathname.startsWith(`${to}/`) && pathname !== `${to}/new`
+  );
+}
+
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const admin = user?.role === 'admin';
 
@@ -146,28 +153,29 @@ export default function AppLayout() {
               <NavLink
                 key={`${to}-${index}`}
                 to={to}
-                end={to === '/admin'}
+                end={to !== '/admin/surveys'}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
-                    isActive
+                className={({ isActive }) => {
+                  const active = isNavigationItemActive(to, location.pathname, isActive);
+                  return `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+                    active
                       ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-600/15'
                       : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                  }`
-                }
+                  }`;
+                }}
               >
                 {({ isActive }) => (
                   <>
                     <Icon
                       size={18}
                       className={`transition-transform duration-150 group-hover:scale-105 ${
-                        isActive
+                        isNavigationItemActive(to, location.pathname, isActive)
                           ? 'text-brand-600'
                           : 'text-slate-400 group-hover:text-slate-700'
                       }`}
                     />
                     <span className="flex-1">{label}</span>
-                    {isActive && (
+                    {isNavigationItemActive(to, location.pathname, isActive) && (
                       <span className="h-1.5 w-1.5 rounded-full bg-brand-600" />
                     )}
                   </>

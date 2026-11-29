@@ -25,6 +25,36 @@ export async function listSurveys(req, res) {
   res.json({ surveys: withCounts });
 }
 
+export async function responseActivity(req, res) {
+  const surveyIds = await Survey.find({ createdBy: req.user._id }).distinct('_id');
+  const startDate = new Date();
+  startDate.setUTCHours(0, 0, 0, 0);
+  startDate.setUTCDate(startDate.getUTCDate() - 6);
+
+  const groupedResponses = surveyIds.length
+    ? await ResponseModel.aggregate([
+        { $match: { surveyId: { $in: surveyIds }, submittedAt: { $gte: startDate } } },
+        {
+          $group: {
+            _id: {
+              $dateToString: { format: '%Y-%m-%d', date: '$submittedAt' }
+            },
+            count: { $sum: 1 }
+          }
+        }
+      ])
+    : [];
+  const countsByDate = new Map(groupedResponses.map(({ _id, count }) => [_id, count]));
+  const activity = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(startDate);
+    date.setUTCDate(startDate.getUTCDate() + index);
+    const key = date.toISOString().slice(0, 10);
+    return { date: key, count: countsByDate.get(key) || 0 };
+  });
+
+  res.json({ activity });
+}
+
 export async function availableSurveys(req, res) {
   const surveys = await Survey.find({ status: 'published' }).select('-createdBy').sort({ createdAt: -1 });
   res.json({ surveys });
