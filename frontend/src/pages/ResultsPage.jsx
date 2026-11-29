@@ -52,6 +52,7 @@ export default function ResultsPage() {
 
   // UI-only state: toggle sorting options by highest votes
   const [sortByVotes, setSortByVotes] = useState(false);
+  const [selectedSubmission, setSelectedSubmission] = useState(null);
 
   useEffect(() => {
     api
@@ -260,6 +261,46 @@ export default function ResultsPage() {
           })
         )}
       </div>
+
+      <section className="space-y-3" aria-labelledby="submissions-title">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 id="submissions-title" className="text-lg font-semibold text-slate-900">Individual submissions</h2>
+            <p className="mt-1 text-sm text-slate-500">Review each respondent’s answers to the survey questions.</p>
+          </div>
+        </div>
+        {results.submissions?.length ? (
+          <div className="space-y-3">
+            {results.submissions.map((submission, index) => {
+              const expanded = selectedSubmission === submission.id;
+              return (
+                <article key={submission.id} className="card overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+                  <button type="button" aria-expanded={expanded} onClick={() => setSelectedSubmission(expanded ? null : submission.id)} className="flex w-full flex-wrap items-center justify-between gap-2 px-5 py-4 text-left hover:bg-slate-50">
+                    <span className="font-medium text-slate-900">Response {results.submissions.length - index} <span className="font-normal text-slate-500">· {submission.respondent}</span></span>
+                    <time className="text-xs text-slate-500" dateTime={submission.submittedAt}>{new Date(submission.submittedAt).toLocaleString()}</time>
+                  </button>
+                  {expanded && (
+                    <div className="space-y-3 border-t border-slate-200/80 bg-slate-50/60 p-4 sm:p-5">
+                      {submission.answers.map((answer, answerIndex) => (
+                        <div key={answer.questionId} className="rounded-xl border border-slate-200 bg-white p-4">
+                          <p className="text-sm font-semibold text-slate-800">{answerIndex + 1}. {answer.questionText}</p>
+                          <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{answer.answer || <span className="italic text-slate-400">No answer provided</span>}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="card rounded-2xl border border-slate-200/80 bg-white px-6 py-10 text-center">
+            <Inbox className="mx-auto text-slate-400" size={24} />
+            <p className="mt-3 text-sm font-semibold text-slate-900">No responses yet</p>
+            <p className="mt-1 text-sm text-slate-500">Individual answers will appear here after someone submits this survey.</p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

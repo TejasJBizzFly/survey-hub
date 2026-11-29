@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowUpRight,
   BarChart3,
   Calendar,
   ChevronLeft,
@@ -43,6 +44,7 @@ export default function SurveyListPage() {
   const [surveys, setSurveys] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [pendingDelete, setPendingDelete] = useState(null);
   const [previewSurvey, setPreviewSurvey] = useState(null);
   const [busyAction, setBusyAction] = useState('');
@@ -121,6 +123,7 @@ export default function SurveyListPage() {
     const key = `${survey._id}:${action}`;
     setBusyAction(key);
     setError('');
+    setSuccess('');
     try {
       if (action === 'duplicate') {
         const questions = Array.isArray(survey.questions)
@@ -139,6 +142,8 @@ export default function SurveyListPage() {
         });
       } else if (action === 'delete') {
         await api.delete(`/surveys/${survey._id}`);
+        setSurveys((current) => current.filter((item) => item._id !== survey._id));
+        setSuccess('Survey and its responses deleted successfully.');
       } else {
         await api.patch(`/surveys/${survey._id}/${action}`);
       }
@@ -195,6 +200,8 @@ export default function SurveyListPage() {
           </button>
         </div>
       )}
+
+      {success && <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{success}</div>}
 
       {surveys.length > 0 && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -299,9 +306,6 @@ export default function SurveyListPage() {
                         <button type="button" onClick={() => performAction(survey, 'publish')} disabled={busy || !survey._id} className="btn-secondary inline-flex items-center gap-1.5 text-xs hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700">
                           <Upload size={15} /><span>{busyAction === `${survey._id}:publish` ? 'Publishing...' : 'Publish'}</span>
                         </button>
-                        <button type="button" onClick={() => setPendingDelete(survey)} disabled={busy || !survey._id} className="inline-flex items-center justify-center rounded-lg border border-transparent p-2 text-slate-400 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50" title="Delete" aria-label="Delete survey">
-                          {busyAction === `${survey._id}:delete` ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" /> : <Trash2 size={16} />}
-                        </button>
                       </>
                     )}
                     {survey.status === 'published' && (
@@ -318,6 +322,9 @@ export default function SurveyListPage() {
                     {survey._id && <Link to={`/admin/surveys/${survey._id}/results`} className="btn-secondary inline-flex items-center gap-1.5 text-xs hover:border-brand-600/30 hover:bg-brand-50 hover:text-brand-600">
                       <BarChart3 size={15} /><span>Results</span>
                     </Link>}
+                    {survey._id && <button type="button" onClick={() => setPendingDelete(survey)} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50" title="Delete survey">
+                      {busyAction === `${survey._id}:delete` ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" /> : <Trash2 size={15} />}<span>Delete</span>
+                    </button>}
                   </div>
                 </div>
               );
@@ -380,8 +387,9 @@ export default function SurveyListPage() {
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"><Trash2 size={20} /></div>
               <div>
-                <h2 id="delete-survey-title" className="text-lg font-semibold text-slate-900">Delete draft survey?</h2>
-                <p className="mt-1.5 text-sm leading-6 text-slate-500">“{pendingDelete.title || 'Untitled survey'}” will be permanently deleted.</p>
+                <h2 id="delete-survey-title" className="text-lg font-semibold text-slate-900">Delete survey?</h2>
+                <p className="mt-1.5 text-sm leading-6 text-slate-600">Are you sure you want to delete this survey? This action cannot be undone.</p>
+                <p className="mt-1 text-sm text-slate-500">All associated responses will also be deleted.</p>
               </div>
             </div>
             <div className="mt-6 flex justify-end gap-3">

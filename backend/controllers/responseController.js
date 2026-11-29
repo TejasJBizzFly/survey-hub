@@ -58,7 +58,9 @@ export async function surveyResults(req, res) {
     return res.status(403).json({ message: 'You do not have permission to view these results' });
   }
 
-  const responses = await ResponseModel.find({ surveyId: survey._id });
+  const responses = await ResponseModel.find({ surveyId: survey._id })
+    .populate('respondentId', 'name email')
+    .sort({ submittedAt: -1 });
   const choiceQuestions = survey.questions
     .filter((question) => question.type === 'single-choice')
     .map((question) => {
@@ -82,5 +84,20 @@ export async function surveyResults(req, res) {
       };
     });
 
-  res.json({ survey: { id: survey._id, title: survey.title, status: survey.status }, totalResponses: responses.length, choiceQuestions });
+  const submissions = responses.map((response) => ({
+    id: response._id,
+    respondent: response.respondentId?.name || 'Respondent',
+    submittedAt: response.submittedAt,
+    answers: survey.questions.map((question) => {
+      const answer = response.answers.find((item) => item.questionId.equals(question._id));
+      return {
+        questionId: question._id,
+        questionText: question.questionText,
+        type: question.type,
+        answer: answer?.answer ?? ''
+      };
+    })
+  }));
+
+  res.json({ survey: { id: survey._id, title: survey.title, status: survey.status }, totalResponses: responses.length, choiceQuestions, submissions });
 }

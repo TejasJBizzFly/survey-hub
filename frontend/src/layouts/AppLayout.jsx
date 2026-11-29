@@ -1,63 +1,3 @@
-// import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-// import { BarChart3, ClipboardList, LayoutDashboard, LogOut, Plus, Menu } from 'lucide-react';
-// import { useState } from 'react';
-// import { useAuth } from '../context/AuthContext';
-
-// export default function AppLayout() {
-//   const { user, logout } = useAuth();
-//   const navigate = useNavigate();
-//   const [open, setOpen] = useState(false);
-//   const admin = user?.role === 'admin';
-
-//   function signOut() {
-//     logout();
-//     navigate('/login');
-//   }
-
-//   const links = admin
-//     ? [
-//         { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-//         { to: '/admin/surveys', label: 'My Surveys', icon: ClipboardList },
-//         { to: '/admin/surveys/new', label: 'Create Survey', icon: Plus }
-//       ]
-//     : [
-//         { to: '/surveys', label: 'Available Surveys', icon: ClipboardList },
-//         { to: '/surveys', label: 'Responses', icon: BarChart3 }
-//       ];
-
-//   return (
-//     <div className="min-h-screen bg-slate-50">
-//       <aside className={`fixed inset-y-0 left-0 z-30 w-64 border-r border-slate-200 bg-white transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-//         <div className="flex h-16 items-center border-b border-slate-200 px-6">
-//           <Link to="/" className="text-lg font-bold text-slate-900">Survey<span className="text-brand-600">Hub</span></Link>
-//         </div>
-//         <nav className="space-y-1 p-4">
-//           {links.map(({ to, label, icon: Icon }, index) => (
-//             <NavLink key={`${to}-${index}`} to={to} end={to === '/admin'} onClick={() => setOpen(false)}
-//               className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}>
-//               <Icon size={18} /> {label}
-//             </NavLink>
-//           ))}
-//         </nav>
-//         <div className="absolute bottom-0 left-0 right-0 border-t border-slate-200 p-4">
-//           <div className="mb-3 px-2 text-sm">
-//             <p className="font-semibold text-slate-900">{user?.name}</p>
-//             <p className="text-xs capitalize text-slate-500">{user?.role}</p>
-//           </div>
-//           <button onClick={signOut} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"><LogOut size={18} /> Sign out</button>
-//         </div>
-//       </aside>
-//       {open && <button aria-label="Close menu" className="fixed inset-0 z-20 bg-slate-900/20 lg:hidden" onClick={() => setOpen(false)} />}
-//       <div className="lg:pl-64">
-//         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 lg:px-8">
-//           <button className="rounded-md p-2 text-slate-600 lg:hidden" onClick={() => setOpen(true)}><Menu size={20} /></button>
-//           <div className="ml-auto text-sm text-slate-500">Feedback & Survey Platform</div>
-//         </header>
-//         <main className="mx-auto max-w-7xl p-4 lg:p-8"><Outlet /></main>
-//       </div>
-//     </div>
-//   );
-// }
 
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -69,8 +9,10 @@ import {
   Menu,
   X,
   Sparkles,
+  Moon,
+  Sun,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 function isNavigationItemActive(to, pathname, defaultActive) {
@@ -85,7 +27,13 @@ export default function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
   const admin = user?.role === 'admin';
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   function signOut() {
     logout();
@@ -111,15 +59,15 @@ export default function AppLayout() {
     .toUpperCase();
 
   return (
-    <div className="min-h-screen bg-slate-50/80">
+    <div className="min-h-screen bg-slate-50/80 dark:bg-slate-950">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-slate-200/80 bg-white shadow-xl shadow-slate-200/40 transition-transform duration-300 ease-out lg:translate-x-0 lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-slate-200/80 bg-white shadow-xl shadow-slate-200/40 transition-transform duration-300 ease-out dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/30 lg:translate-x-0 lg:shadow-none ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5">
+        <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5 dark:border-slate-800">
           <Link
             to="/"
             onClick={() => setOpen(false)}
@@ -128,7 +76,7 @@ export default function AppLayout() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm shadow-brand-600/25 transition-transform duration-200 group-hover:scale-105">
               <ClipboardCheck size={18} />
             </div>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
+            <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Survey<span className="text-brand-600">Hub</span>
             </span>
           </Link>
@@ -160,7 +108,7 @@ export default function AppLayout() {
                   return `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
                     active
                       ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-600/15'
-                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   }`;
                 }}
               >
@@ -186,13 +134,13 @@ export default function AppLayout() {
         </div>
 
         {/* User Profile & Sign Out */}
-        <div className="border-t border-slate-200/80 p-3.5">
-          <div className="mb-2.5 flex items-center gap-3 rounded-xl bg-slate-50/90 p-2.5 ring-1 ring-slate-200/60">
+        <div className="border-t border-slate-200/80 p-3.5 dark:border-slate-800">
+          <div className="mb-2.5 flex items-center gap-3 rounded-xl bg-slate-50/90 p-2.5 ring-1 ring-slate-200/60 dark:bg-slate-800 dark:ring-slate-700">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600/10 text-xs font-bold text-brand-700">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">
+              <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {user?.name}
               </p>
               <p className="truncate text-xs capitalize text-slate-500">
@@ -227,7 +175,7 @@ export default function AppLayout() {
 
       {/* Main Content Shell */}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md lg:px-8">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 lg:px-8">
           <button
             type="button"
             aria-label="Open menu"
@@ -237,10 +185,13 @@ export default function AppLayout() {
             <Menu size={20} />
           </button>
 
-          <div className="ml-auto inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-3 py-1.5 text-xs font-medium text-slate-600">
+          <button type="button" onClick={() => setDarkMode((value) => !value)} aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`} title={`Switch to ${darkMode ? 'light' : 'dark'} mode`} className="ml-auto mr-3 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+            {darkMode ? <Sun size={14} /> : <Moon size={14} />}<span>{darkMode ? 'Light mode' : 'Dark mode'}</span>
+          </button>
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <Sparkles size={13} className="text-brand-600" />
             <span>Feedback &amp; Survey Platform</span>
-          </div>
+          </div> */}
         </header>
 
         <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">

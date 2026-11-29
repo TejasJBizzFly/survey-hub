@@ -15,3 +15,18 @@
   .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
   .status-badge { @apply inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize; }
 }
+
+/* Shared dark palette for the existing slate based dashboard utilities. */
+.dark body { background-color: #020617; color: #e2e8f0; }
+.dark .bg-white { background-color: #0f172a; }
+.dark .bg-slate-50, .dark .bg-slate-50\/50, .dark .bg-slate-50\/60, .dark .bg-slate-50\/70, .dark .bg-slate-50\/80, .dark .bg-slate-50\/90 { background-color: #111c30; }
+.dark .bg-slate-100, .dark .bg-slate-200\/70 { background-color: #1e293b; }
+.dark .border-slate-100, .dark .border-slate-200, .dark .border-slate-200\/80, .dark .border-slate-300 { border-color: #334155; }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
+.dark .text-slate-900, .dark .text-slate-800 { color: #f1f5f9; }
+.dark .text-slate-700, .dark .text-slate-600 { color: #cbd5e1; }
+.dark .text-slate-500, .dark .text-slate-400 { color: #94a3b8; }
+.dark .hover\:bg-slate-50:hover, .dark .hover\:bg-slate-50\/80:hover, .dark .hover\:bg-slate-100:hover { background-color: #1e293b; }
+.dark .btn-secondary { border-color: #475569; background-color: #1e293b; color: #e2e8f0; }
+.dark .btn-secondary:hover { background-color: #334155; }
+.dark input, .dark textarea, .dark select { border-color: #475569; background-color: #0f172a; color: #e2e8f0; }

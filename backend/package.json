@@ -5,11 +5,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test:gemini": "node scripts/testGemini.js",
+    "test:groq": "node scripts/testGroq.js",
     "seed": "node utils/seedAdmin.js"
   },
   "dependencies": {
-    "@google/genai": "^3.6.1",
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",

@@ -86,7 +86,6 @@ export async function deleteSurvey(req, res) {
   const survey = await Survey.findById(req.params.id);
   if (!survey) return res.status(404).json({ message: 'Survey not found' });
   ownerOrForbidden(survey, req.user);
-  if (survey.status !== 'draft') return res.status(400).json({ message: 'Only draft surveys can be deleted' });
   await ResponseModel.deleteMany({ surveyId: survey._id });
   await survey.deleteOne();
   res.json({ message: 'Survey deleted' });
